@@ -149,14 +149,14 @@ function showLab(id, pos, a, b, t) { const L = LBL[id], vis = P(t, a, 0.18) * (1
 function fixedEl(html, cls, x, y) { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; e.style.left = x + 'px'; e.style.top = y + 'px'; hud.appendChild(e); return e; }
 function showFixed(e, t, a, b, dy = 30) { const vis = P(t, a, 0.2) * (1 - P(t, b, 0.2)); e.style.visibility = vis > 0.001 ? 'visible' : 'hidden'; e.style.opacity = vis;
   e.style.transform = `translateY(${((1 - E.out(P(t, a, 0.35))) * dy).toFixed(1)}px) scale(${lerp(0.85, 1, E.back(P(t, a, 0.35))).toFixed(3)})`; }
-const QDEF = [['intro', '?', "I'm not a robot ఎందుకు?"], ['bots', '1', 'Bots ఏం చేస్తాయి?'], ['name', '2', 'CAPTCHA అంటే?'], ['click', '3', 'Click లో Secret ఏంటి?'], ['images', '4', 'Photos ఎందుకు అడుగుతుంది?'], ['books', '5', 'వంకర Words ఎక్కడివి?'], ['future', '6', 'ఇప్పుడు ఏం మారింది?']];
+const QDEF = [['intro', '?', "I'm not a robot ఎందుకు?"], ['bots', '1', 'Bots ఏం చేస్తాయి?'], ['name', '2', 'CAPTCHA అంటే?'], ['click', '3', 'Click లో Secret ఏంటి?'], ['images', '4', 'Photos ఎందుకు అడుగుతుంది?'], ['botscan', '5', 'Bots Photos గుర్తించలేవా?'], ['train', '6', 'మన Answers ఏమయ్యాయి?'], ['books', '7', 'వంకర Words ఎక్కడివి?'], ['future', '8', 'ఇప్పుడు ఏం మారింది?']];
 const chips = QDEF.map(([name, n, txt], i) => { const w = document.createElement('div'); w.className = 'chipw'; w.innerHTML = `<div class="chip"><span class="n">${n}</span><span class="t">${txt}</span></div>`; hud.appendChild(w);
   const nx = QDEF[i + 1] ? S[QDEF[i + 1][0]] : END + 1; return { e: w.firstChild, wrap: w, a: name === 'intro' ? Wi(20) - 0.1 : S[name] - 0.05, b: nx - 0.2 }; });
 function renderChips(t) { chips.forEach(c => { const i = E.back(P(t, c.a, 0.45)), vis = P(t, c.a, 0.15) * (1 - P(t, c.b, 0.2)); c.wrap.style.visibility = vis > 0.001 ? 'visible' : 'hidden'; c.e.style.opacity = vis;
   c.e.style.transform = `translateY(${((1 - i) * -40).toFixed(1)}px) rotate(${(-1.5 + (1 - i) * 6).toFixed(2)}deg) scale(${lerp(0.75, 1, i).toFixed(3)})`; }); }
 QDEF.slice(1).forEach(([n]) => sfx(S[n] - 0.08, 'whoosh', 0.5));
 const caps = $('#caps');
-const EMPH = { 2: '#7DD3FC', 3: '#7DD3FC', 4: '#7DD3FC', 5: '#7DD3FC', 26: '#FF5A6E', 40: '#FFE14D', 41: '#FFE14D', 55: '#FFE14D', 62: '#7DD3FC', 69: '#7CF29A', 70: '#7CF29A', 73: '#FF5A6E', 75: '#FF5A6E', 77: '#FF5A6E', 103: '#C4B5FD', 105: '#C4B5FD', 113: '#FDBA74', 126: '#7CF29A', 130: '#FF5A6E', 143: '#7DD3FC' };
+const EMPH = { 2: '#7DD3FC', 3: '#7DD3FC', 4: '#7DD3FC', 5: '#7DD3FC', 26: '#FF5A6E', 40: '#FFE14D', 41: '#FFE14D', 55: '#FFE14D', 62: '#7DD3FC', 69: '#7CF29A', 70: '#7CF29A', 73: '#FF5A6E', 75: '#FF5A6E', 77: '#FF5A6E', 100: '#FDBA74', 102: '#FDBA74', 106: '#7CF29A', 115: '#FF5A6E', 124: '#FF5A6E', 126: '#C4B5FD', 136: '#FFE14D', 141: '#FFE14D', 151: '#7DD3FC', 153: '#FF9F43', 158: '#FF5A6E', 159: '#FF5A6E', 167: '#C4B5FD', 169: '#C4B5FD', 177: '#FDBA74', 190: '#7CF29A', 198: '#7DD3FC' };
 const chunks = []; { let cur = []; words.forEach((w, i) => { cur.push(i); const txt = cur.map(j => words[j].text).join(' '), nx = words[i + 1];
   if (w.end || !nx || nx.scene !== w.scene || cur.length >= 4 || txt.length >= 18 || (/,$/.test(w.text) && cur.length >= 2)) { chunks.push(cur); cur = []; } }); }
 const capEls = chunks.map((idx, ci) => { const e = document.createElement('div'); e.className = 'cap'; e.innerHTML = idx.map(i => `<span>${words[i].text}</span>`).join(''); caps.appendChild(e);
@@ -172,12 +172,33 @@ const grainCv = $('#grain'), gctx = grainCv.getContext('2d'); const GRAIN = []; 
 lab('ok', '✓ Verified', 'g'); lab('fake', '👤 Fake Accounts', 'r'); lab('spam', '📧 Spam', 'r'); lab('tix', '🎟️ Tickets అన్నీ', 'r'); lab('cap', '🛡️ CAPTCHA', 'c');
 lab('human', '🧑 Human: వంకర, Natural', 'g'); lab('bot', '🤖 Bot: Straight, Perfect', 'r'); lab('clu1', '🌐 Browser', 'c'); lab('clu2', '⏱️ Timing', 'y'); lab('clu3', '🍪 Cookies', '');
 lab('sel', 'Traffic Lights ఎంచుకోండి', 'c'); lab('ai', '🧠 AI Training', 'y'); lab('old', '📖 పాత పుస్తకం', ''); lab('dig', '✓ Digital', 'g'); lab('news', '📰 Newspapers', 'c');
-lab('race', '🤖 AI Bot: వేగంగా Solve!', 'r'); lab('bg', '🛡️ Background Check', 'c');
+lab('bg', '🛡️ Background Check', 'c'); lab('blur', '🌫️ మసకగా', 'y'); lab('half', '✂️ సగమే కనిపిస్తుంది', 'y'); lab('eyeok', '🧑 మనం: 1 సెకనులో ✓', 'g'); lab('pc', '💻 పాత Computer: ???', 'r');
+lab('aiq', '🤖 Bots గుర్తించలేవా?', ''); lab('aiok', '🤖 AI: గుర్తిస్తుంది ✓', 'r'); lab('fast', '⚡ మనకంటే వేగంగా', 'y'); lab('notstop', '🛑 Bots ని 100% ఆపడం కాదు', 'c'); lab('costly', 'Bots కి కష్టం + ఖర్చు 💸⏳', 'r');
+const hardTex = ctex(512, 512, (g, w, h) => { const sk = g.createLinearGradient(0, 0, 0, h); sk.addColorStop(0, '#8ec5ff'); sk.addColorStop(1, '#dbeafe'); g.fillStyle = sk; g.fillRect(0, 0, w, h); g.fillStyle = '#6b7280'; g.fillRect(0, h * 0.78, w, h * 0.22);
+  g.save(); g.filter = 'blur(7px)'; g.translate(w * 0.22, -h * 0.12); g.scale(1.25, 1.25); g.fillStyle = '#374151'; g.fillRect(w * 0.47, h * 0.4, w * 0.06, h * 0.5); g.fillStyle = '#111827'; g.beginPath(); g.roundRect(w * 0.36, h * 0.08, w * 0.28, h * 0.4, 14); g.fill(); ['#ef4444', '#f59e0b', '#22c55e'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(w / 2, h * (0.15 + i * 0.12), w * 0.07, 0, 7); g.fill(); }); g.restore(); g.filter = 'none';
+  g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 8; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(k * w / 4, 0); g.lineTo(k * w / 4, h); g.stroke(); g.beginPath(); g.moveTo(0, k * h / 4); g.lineTo(w, k * h / 4); g.stroke(); } });
+const hardTile = new THREE.Mesh(new RoundedBoxGeometry(1.25, 1.25, 0.04, 2, 0.02), [std(0xffffff), std(0xffffff), std(0xffffff), std(0xffffff), new THREE.MeshBasicMaterial({ map: hardTex, toneMapped: false }), std(0xffffff)]); scene.add(hardTile);
+const monitor = new THREE.Group(); { const bd = mesh(new RoundedBoxGeometry(0.62, 0.5, 0.42, 3, 0.04), std(0xd9d2bf, 0.6)); monitor.add(bd);
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.36), new THREE.MeshBasicMaterial({ map: ctex(256, 180, (g, w, h) => { g.fillStyle = '#0b2210'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff4d4d'; g.font = `800 96px ${FONT}`; g.textAlign = 'center'; g.fillText('???', w / 2, 125); }), toneMapped: false })); sc.position.z = 0.215; monitor.add(sc);
+  const st = mesh(new THREE.BoxGeometry(0.2, 0.12, 0.2), std(0xc9c1ab)); st.position.y = -0.3; monitor.add(st); scene.add(monitor); }
+const laser = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), glow(0xff3b3b, 0.85)); scene.add(laser);
 const fullForm = fixedEl(`<div style="font-family:Poppins;font-weight:700;font-size:40px;line-height:1.55">${[['C', 'ompletely'], ['A', 'utomated'], ['P', 'ublic'], ['T', 'uring test to tell'], ['C', 'omputers and'], ['H', 'umans'], ['A', 'part']].map(([a, b]) => `<div><span style="color:#FFE14D;font-weight:800;font-size:50px">${a}</span>${b}</div>`).join('')}</div>`, 'panel', 170, 760);
-const raceP = fixedEl(`<div style="font-family:Poppins;font-weight:800;font-size:36px;margin-bottom:14px">CAPTCHA Solve Race ⏱️</div>
-  <div style="display:flex;align-items:center;gap:14px;margin:8px 0"><span style="width:150px;font-size:34px">🤖 Bot</span><div style="width:520px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><i id="rb" style="display:block;height:100%;background:#ff5a6e;transform-origin:0 50%"></i></div></div>
-  <div style="display:flex;align-items:center;gap:14px;margin:8px 0"><span style="width:150px;font-size:34px">🧑 మనం</span><div style="width:520px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><i id="rh" style="display:block;height:100%;background:#34d399;transform-origin:0 50%"></i></div></div>`, 'panel', 110, 300);
-const rb = raceP.querySelector('#rb'), rh = raceP.querySelector('#rh');
+const clickP = fixedEl(`<div style="font-weight:800;font-size:44px;margin-bottom:12px">CAPTCHA ఏం చూస్తుంది? 👀</div>
+  <div id="r1" style="font-size:38px;font-weight:800;margin:6px 0">✅ మీ Answer <span style="font-family:Poppins;font-size:28px;opacity:.7">(Traffic Lights ✓)</span></div>
+  <div id="r2" style="font-size:38px;font-weight:800;margin:16px 0 4px">➕ మీరు ఎలా Click చేశారో 🖱️</div>
+  <svg width="800" height="300" viewBox="0 0 800 300"><g font-family="Poppins" font-weight="800" font-size="30">
+  <text x="0" y="78" fill="#7CF29A">🧑</text><path id="ph" d="M60,90 C140,20 190,140 260,70 S380,30 430,95 S560,60 600,80 S690,110 740,70" stroke="#34d399" stroke-width="8" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  ${[70, 150, 280, 340, 470, 560, 700].map((x, k) => `<circle class="dh" cx="${x}" cy="${[88, 52, 72, 48, 92, 70, 80][k]}" r="9" fill="#34d399" opacity="0"/>`).join('')}
+  <text x="560" y="140" fill="#7CF29A" font-size="26">వంకర • టైమింగ్ మారుతుంది</text>
+  <text x="0" y="238" fill="#FF6B7A">🤖</text><path id="pb" d="M60,228 L740,228" stroke="#ff5a6e" stroke-width="8" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+  ${[0, 1, 2, 3, 4, 5, 6].map(k => `<circle class="db" cx="${100 + k * 100}" cy="228" r="9" fill="#ff5a6e" opacity="0"/>`).join('')}
+  <text x="520" y="285" fill="#FF6B7A" font-size="26">Straight • ఒకే Speed</text></g></svg>`, 'panel', 100, 300);
+const r1 = clickP.querySelector('#r1'), r2 = clickP.querySelector('#r2'), phE = clickP.querySelector('#ph'), pbE = clickP.querySelector('#pb'), dhs = [...clickP.querySelectorAll('.dh')], dbs = [...clickP.querySelectorAll('.db')];
+const costP = fixedEl(`<div style="font-weight:800;font-size:42px">Bot Attack 📈</div>
+  <div id="cnt" style="font-family:Poppins;font-weight:800;font-size:110px;color:#FFE14D;line-height:1.15">1</div><div style="font-family:Poppins;font-weight:700;font-size:34px;margin:-8px 0 16px">Tries</div>
+  <div style="display:flex;align-items:center;gap:14px;margin:10px 0"><span style="width:200px;font-size:34px;font-weight:800">⏳ Time</span><div style="width:520px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><i id="bt" style="display:block;height:100%;background:#f59e0b;transform-origin:0 50%;transform:scaleX(0)"></i></div></div>
+  <div style="display:flex;align-items:center;gap:14px;margin:10px 0"><span style="width:200px;font-size:34px;font-weight:800">💸 ఖర్చు</span><div style="width:520px;height:34px;border-radius:17px;background:rgba(255,255,255,.12);overflow:hidden"><i id="bc" style="display:block;height:100%;background:#ef4444;transform-origin:0 50%;transform:scaleX(0)"></i></div></div>`, 'panel', 110, 300);
+const cntE = costP.querySelector('#cnt'), btE = costP.querySelector('#bt'), bcE = costP.querySelector('#bc');
 const scoreP = fixedEl(`<div style="font-family:Poppins;font-weight:800;font-size:38px">Human Score</div><div id="sc" style="font-family:Poppins;font-weight:800;font-size:92px;color:#34d399;line-height:1.1">0.9</div><div style="font-size:30px;opacity:.85">Click అవసరం లేదు ✓</div>`, 'panel', 300, 820);
 const scEl = scoreP.querySelector('#sc');
 
@@ -186,7 +207,7 @@ function camLook(pos, look, fov = 45) { camera.position.copy(pos); camera.fov = 
 const hh = (t, k = 1) => V3((Math.sin(t * 0.9) * 0.012 + Math.sin(t * 2.3 + 1) * 0.006) * k, (Math.sin(t * 0.7 + 2) * 0.01 + Math.sin(t * 1.9) * 0.005) * k, 0);
 const bl = v => browser.localToWorld(v.clone());
 function reset() {
-  [browser, curHuman, curBot, trailH, trailB, shield, letters, nn, book, wavy, digital, scanBeam, bigBot].forEach(o => (o.visible = false));
+  [browser, curHuman, curBot, trailH, trailB, shield, letters, nn, book, wavy, digital, scanBeam, bigBot, hardTile, monitor, laser].forEach(o => (o.visible = false));
   bots.forEach(b => (b.visible = false)); spam.forEach(s => (s.visible = false)); xMarks.forEach(x => (x.visible = false)); tiles.forEach(t => (t.visible = false)); papers.forEach(p => (p.visible = false));
   browser.position.set(0, 1.6, 0); browser.rotation.set(0, 0, 0); browser.scale.setScalar(0.74); browser.userData.page.material.map = pageTex.un;
   scene.background = new THREE.Color(0x070b1f); scene.fog = new THREE.Fog(0x070b1f, 8, 30); key.position.set(3, 7, 5); key.target.position.set(0, 1, 0); hemi.intensity = 1.0; key.intensity = 2.0;
@@ -229,46 +250,75 @@ SH.click = (t, a, b) => { motesAnim(t); browser.visible = true; browser.position
   const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.15, 0.3, u), lerp(4.3, 4.1, u), lerp(3.0, 3.2, u)).add(hh(t)), V3(-0.05, 1.35, -0.25), 45);
   showLab('human', bl(humanPath(Math.max(0.3, hu)).add(V3(0.1, 0.25, 0))), Wi(66), b, t); showLab('bot', bl(bStart.clone().lerp(bEnd, 0.4).add(V3(0.2, 0.2, 0))), Wi(73), b, t);
   showLab('clu1', bl(V3(-0.8, 0.75, 0.1)), Wi(80), b, t); showLab('clu2', bl(V3(0.0, 0.85, 0.1)), Wi(81), b, t); showLab('clu3', bl(V3(0.8, 0.75, 0.1)), Wi(83), b, t); };
-SH.images = (t, a, b) => { motesAnim(t); const toNN = E.io(P(t, Wi(103) - 0.3, 1.0)); nn.visible = toNN > 0; nn.position.set(0, 2.0, -1.2);
-  tiles.forEach((tl, i) => { tl.visible = true; const r = Math.floor(i / 3), c = i % 3, k = E.back(P(t, a + 0.05 + i * 0.05, 0.45)); const gp = V3((c - 1) * 0.68, 2.6 - r * 0.68, 0);
-    const target = nn.position.clone().add(V3(-1.2, ((i % 5) - 2) * 0.32, 0)); tl.position.copy(gp.lerp(target, toNN)); tl.scale.setScalar(Math.max(0.001, k * (1 - toNN * 0.75))); tl.rotation.y = toNN * 1.2;
-    const want = (tl.userData.k === 'light' && t > Wi(89) + i * 0.08) || (tl.userData.k === 'bus' && t > Wi(91) + i * 0.05); tl.userData.sel.material.opacity = want ? 0.9 : 0; tl.userData.tk.visible = want; });
-  if (nn.visible) { const fl = (t - Wi(103)) * 2.2; nnNodes.forEach(({ s, li }) => (s.material.emissiveIntensity = 0.2 + 2.2 * Math.max(0, Math.sin((fl - li) * 2)) * toNN)); nnLinks.forEach(({ l, la }) => (l.material.opacity = 0.12 + 0.6 * Math.max(0, Math.sin((fl - la - 0.5) * 2)) * toNN)); }
-  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.3, 0.6, u), lerp(2.3, 2.3, u), lerp(5.2, 5.6, u)).add(hh(t)), V3(0, 2.0, lerp(0, -0.6, u)), 45);
-  showLab('sel', V3(0, 3.25, 0), Wi(89) - 0.2, Wi(96), t); showLab('ai', V3(0.3, 3.2, -1.2), Wi(103), b, t); };
-SH.books = (t, a, b) => { motesAnim(t); book.visible = true; book.position.set(0, 0.6, 0); book.rotation.set(0.05, 0.3, 0); key.target.position.set(0, 0.6, 0);
-  const lift = E.io(P(t, Wi(113) - 0.2, 0.9)); wavy.visible = true; wavy.position.set(0, 0.68 + lift * 1.1, 0.05); wavy.rotation.set(-Math.PI / 2 * (1 - lift), 0.3 * (1 - lift), 0); wavy.scale.setScalar(0.5 + 0.5 * lift);
-  const sc = P(t, Wi(119) - 0.2, 1.2); scanBeam.visible = sc > 0 && sc < 1; scanBeam.position.set(0, 1.78 + 0.3 - sc * 0.6, 0.12); scanBeam.material.opacity = 0.9;
-  const dg = E.back(P(t, Wi(121), 0.6)); digital.visible = t > Wi(121); digital.position.set(0.15, 2.15, 0.2); digital.scale.setScalar(Math.max(0.001, dg)); wavy.material.opacity = 1 - P(t, Wi(121), 0.4);
-  papers.forEach((p, i) => { p.visible = t > Wi(124) - 0.3; const k = E.out(P(t, Wi(124) - 0.3 + i * 0.08, 0.5)); p.position.set(1.4 - k * 0.4, 0.3 + i * 0.03, 0.4 + (1 - k) * 2); p.rotation.y = -0.4 + i * 0.07; });
-  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.6, 0.9, u), lerp(2.0, 2.4, u), lerp(3.4, 4.2, u)).add(hh(t)), V3(0.1, lerp(0.9, 1.4, u), 0), 45);
-  showLab('old', V3(-0.4, 1.15, 0), a + 0.2, Wi(113), t); showLab('dig', V3(0.75, 2.7, 0.2), Wi(122), b, t); showLab('news', V3(1.2, 1.1, 0.4), Wi(124), b, t); };
-SH.future = (t, a, b) => { motesAnim(t); const bg = t > Wi(137) - 0.3;
-  if (!bg) { bigBot.visible = true; bigBot.position.set(0.9, 0, -0.6); bigBot.rotation.y = -0.4; bigBot.userData.bulb.material.opacity = 0.6 + 0.4 * Math.sin(t * 12); bigBot.userData['arm1'].rotation.x = -1.2 + Math.sin(t * 14) * 0.2;
-    browser.visible = true; browser.position.set(-0.35, 1.6, 0.2); browser.rotation.set(0, 0.35, 0); browser.scale.setScalar(0.55); browser.userData.page.material.map = t > Wi(134) ? pageTex.chk : pageTex.un;
-    const pr = P(t, Wi(132), 1.6), ph = P(t, Wi(132), 5.5); rb.style.transform = `scaleX(${pr.toFixed(3)})`; rh.style.transform = `scaleX(${ph.toFixed(3)})`; showFixed(raceP, t, Wi(130) - 0.2, Wi(137) - 0.3);
-    camLook(V3(0.2, 2.1, 5.2).add(hh(t)), V3(0.15, 1.45, 0), 45); showLab('race', V3(0.9, 3.0, -0.6), Wi(133), Wi(137) - 0.3, t); }
-  else { browser.visible = true; browser.position.set(0, 1.7, 0); browser.rotation.set(0, 0, 0); browser.userData.page.material.map = pageTex.un; curHuman.visible = true;
-    curHuman.position.copy(bl(V3(Math.sin(t * 0.9) * 0.6, Math.cos(t * 0.7) * 0.35, 0.02))); shield.visible = true; shield.position.set(0, 1.7, -0.3); shield.scale.setScalar(1.1 + 0.05 * Math.sin(t * 3));
-    shield.userData.hex.material.opacity = 0.25 + 0.15 * Math.sin(t * 5); shield.userData.face.material.opacity = 0.08;
-    scEl.textContent = (0.1 + 0.8 * E.out(P(t, Wi(143), 1.4))).toFixed(1); showFixed(scoreP, t, Wi(142), END + 1);
-    const u = E.io(P(t, Wi(137), b - Wi(137))); camLook(V3(lerp(0.3, 0, u), lerp(1.9, 1.8, u), lerp(5.0, 5.6, u)).add(hh(t)), V3(0, 1.6, 0), 45); showLab('bg', V3(0, 2.95, 0), Wi(139), END + 1, t); }
+function gridTiles(t, a, ox = 0, oz = 0, sc = 1) { tiles.forEach((tl, i) => { tl.visible = true; const r = Math.floor(i / 3), c = i % 3, k = E.back(P(t, a + 0.05 + i * 0.05, 0.45));
+  tl.position.set(ox + (c - 1) * 0.68 * sc, 2.6 - (r - 1) * 0 - r * 0.68 * sc + (1 - sc) * 0.68, oz); tl.rotation.set(0, 0, 0); tl.scale.setScalar(Math.max(0.001, k * sc)); }); }
+function markTiles(t, tLight, tBus, step = 0.08) { tiles.forEach((tl, i) => { const want = (tl.userData.k === 'light' && t > tLight + i * step) || (tBus != null && tl.userData.k === 'bus' && t > tBus + i * step * 0.6); tl.userData.sel.material.opacity = want ? 0.9 : 0; tl.userData.tk.visible = want; }); }
+SH.images = (t, a, b) => { motesAnim(t); const hard = E.io(P(t, Wi(96) - 0.2, 0.7));
+  gridTiles(t, a, 0, -hard * 1.6); markTiles(t, Wi(89), Wi(91)); tiles.forEach(tl => tl.scale.multiplyScalar(Math.max(0.001, 1 - hard)));
+  hardTile.visible = hard > 0.01; hardTile.position.set(-0.25, 2.15, 0.35); hardTile.scale.setScalar(Math.max(0.001, E.back(P(t, Wi(96) - 0.2, 0.6)))); hardTile.rotation.y = 0.12 * Math.sin(t * 0.7);
+  monitor.visible = t > Wi(108) - 0.2; if (monitor.visible) { monitor.position.set(0.82, 1.55, 0.6); monitor.rotation.y = -0.45; monitor.scale.setScalar(E.back(P(t, Wi(108) - 0.2, 0.5))); }
+  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.3, 0.45, u), lerp(2.3, 2.2, u), lerp(5.2, 5.0, u)).add(hh(t)), V3(0.05, 2.0, 0), 45);
+  showLab('sel', V3(0, 3.25, 0), Wi(89) - 0.2, Wi(96) - 0.3, t); showLab('blur', V3(-0.7, 2.95, 0.35), Wi(100), b, t); showLab('half', V3(0.3, 2.95, 0.35), Wi(102), b, t);
+  showLab('eyeok', V3(-0.35, 1.35, 0.35), Wi(104), b, t); showLab('pc', V3(0.82, 2.0, 0.6), Wi(109), b, t); };
+SH.botscan = (t, a, b) => { motesAnim(t); const t2 = Wi(133) - 0.2, t3 = Wi(145) - 0.25;
+  if (t < t2) { gridTiles(t, a - 1, -0.45, 0, 0.85); markTiles(t, Wi(125), Wi(128), 0.05);
+    bigBot.visible = true; bigBot.position.set(1.15, 0, -0.2); bigBot.rotation.y = -0.6; bigBot.userData.bulb.material.opacity = 0.6 + 0.4 * Math.sin(t * 12); bigBot.userData['arm1'].rotation.x = t > Wi(124) ? -1.0 + Math.sin(t * 14) * 0.2 : 0;
+    if (t > Wi(124)) { laser.visible = true; const eye = bigBot.localToWorld(V3(0, 0.88, 0.2)), k = Math.floor((t - Wi(124)) * 6) % 9, tgt = tiles[k].position.clone(); const len = eye.distanceTo(tgt);
+      laser.position.copy(eye).lerp(tgt, 0.5); laser.scale.set(1, len, 1); laser.lookAt(tgt); laser.rotateX(Math.PI / 2); }
+    camLook(V3(0.35, 2.15, 5.6).add(hh(t)), V3(0.25, 1.8, 0), 45);
+    showLab('aiq', V3(1.15, 2.85, -0.2), a + 0.1, Wi(124), t); showLab('aiok', V3(1.15, 2.85, -0.2), Wi(124), t2, t); showLab('fast', V3(-0.45, 3.35, 0), Wi(130), t2, t); }
+  else if (t < t3) { gridTiles(t, a - 1, 0, -2.2, 0.85); markTiles(t, a - 1, a - 1, 0); bigBot.visible = true; bigBot.position.set(1.5, 0, -2.0); bigBot.rotation.y = -0.4;
+    showFixed(clickP, t, t2, t3 + 0.1); r1.style.opacity = P(t, Wi(135), 0.3); r2.style.opacity = P(t, Wi(139), 0.3);
+    const dh = E.io(P(t, Wi(141), 1.6)), db = P(t, Wi(141), 0.7); phE.setAttribute('stroke-dashoffset', (1 - dh).toFixed(3)); pbE.setAttribute('stroke-dashoffset', (1 - db).toFixed(3));
+    dhs.forEach((d, k) => d.setAttribute('opacity', dh > [0.03, 0.15, 0.35, 0.45, 0.62, 0.75, 0.95][k] ? 1 : 0)); dbs.forEach((d, k) => d.setAttribute('opacity', db > k / 7 ? 1 : 0));
+    camLook(V3(0.2, 2.1, 5.2).add(hh(t)), V3(0, 1.7, -1), 45); }
+  else { shield.visible = true; shield.position.set(0, 1.7, 0.6); shield.scale.setScalar(E.back(P(t, t3, 0.5))); shield.userData.hex.material.opacity = 0.35 + 0.2 * Math.sin(t * 6); shield.userData.face.material.opacity = 0.12;
+    const slow = P(t, Wi(157), 2.0);
+    bots.forEach((bt, i) => { bt.visible = true; const R = rng(i + 70), lane = (i % 6) - 2.5, row = Math.floor(i / 6); const ph = ((t * (1.1 - 0.7 * slow) * (0.8 + R() * 0.4) + R()) % 1);
+      const z = lerp(-3.2 - row * 0.8, 0.25, Math.sin(ph * Math.PI)); bt.position.set(lane * 0.55, 0, z); bt.rotation.y = 0; bt.userData.bulb.material.opacity = 0.5 + 0.5 * Math.sin(t * 8 + i); });
+    xMarks.forEach((x, i) => { x.visible = t > Wi(150); x.position.set(-1.1 + i * 0.44, 1.2 + (i % 2) * 0.9, 0.62); x.scale.setScalar(0.6 + 0.4 * Math.abs(Math.sin(t * 3 + i))); });
+    showFixed(costP, t, Wi(153) - 0.2, END + 1); const lc = E.io(P(t, Wi(153), 2.6)); cntE.textContent = Math.round(Math.pow(10, 6 * lc)).toLocaleString('en-US');
+    btE.style.transform = `scaleX(${(0.05 + 0.95 * E.out(P(t, Wi(157) - 0.3, 1.2))).toFixed(3)})`; bcE.style.transform = `scaleX(${(0.05 + 0.95 * E.out(P(t, Wi(158), 1.2))).toFixed(3)})`;
+    camLook(V3(0.5, 2.5, 6.4).add(hh(t, 1.5)), V3(0, 1.3, 0), 48);
+    showLab('notstop', V3(0, 3.55, 0.6), Wi(148), Wi(153) - 0.2, t); showLab('costly', V3(0, 0.95, 0.6), Wi(158), b, t); }
 };
-const ORDER = ['intro', 'bots', 'name', 'click', 'images', 'books', 'future'];
+SH.train = (t, a, b) => { motesAnim(t); const toNN = E.io(P(t, Wi(164) - 0.2, 1.0)); nn.visible = true; nn.position.set(0, 2.0, -1.2);
+  tiles.forEach((tl, i) => { tl.visible = true; const r = Math.floor(i / 3), c = i % 3, k = E.back(P(t, a + 0.05 + i * 0.04, 0.4)); const gp = V3((c - 1) * 0.68, 2.6 - r * 0.68, 0.4);
+    const target = nn.position.clone().add(V3(-1.2, ((i % 5) - 2) * 0.32, 0)); tl.position.copy(gp.lerp(target, toNN)); tl.scale.setScalar(Math.max(0.001, k * (1 - toNN * 0.75))); tl.rotation.set(0, toNN * 1.2, 0);
+    const want = tl.userData.k === 'light' || tl.userData.k === 'bus'; tl.userData.sel.material.opacity = want ? 0.9 : 0; tl.userData.tk.visible = want; });
+  const fl = (t - Wi(167)) * 2.2; nnNodes.forEach(({ s, li }) => (s.material.emissiveIntensity = 0.2 + 2.2 * Math.max(0, Math.sin((fl - li) * 2)) * toNN)); nnLinks.forEach(({ l, la }) => (l.material.opacity = 0.12 + 0.6 * Math.max(0, Math.sin((fl - la - 0.5) * 2)) * toNN));
+  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.4, 0.7, u), 2.3, lerp(5.4, 5.8, u)).add(hh(t)), V3(0, 2.0, lerp(0, -0.6, u)), 45);
+  showLab('ai', V3(0.3, 3.2, -1.2), Wi(167), b, t); };
+SH.books = (t, a, b) => { motesAnim(t); book.visible = true; book.position.set(0, 0.6, 0); book.rotation.set(0.05, 0.3, 0); key.target.position.set(0, 0.6, 0);
+  const lift = E.io(P(t, Wi(177) - 0.2, 0.9)); wavy.visible = true; wavy.position.set(0, 0.68 + lift * 1.1, 0.05); wavy.rotation.set(-Math.PI / 2 * (1 - lift), 0.3 * (1 - lift), 0); wavy.scale.setScalar(0.5 + 0.5 * lift);
+  const sc = P(t, Wi(183) - 0.2, 1.2); scanBeam.visible = sc > 0 && sc < 1; scanBeam.position.set(0, 1.78 + 0.3 - sc * 0.6, 0.12); scanBeam.material.opacity = 0.9;
+  const dg = E.back(P(t, Wi(185), 0.6)); digital.visible = t > Wi(185); digital.position.set(0.15, 2.15, 0.2); digital.scale.setScalar(Math.max(0.001, dg)); wavy.material.opacity = 1 - P(t, Wi(185), 0.4);
+  papers.forEach((p, i) => { p.visible = t > Wi(188) - 0.3; const k = E.out(P(t, Wi(188) - 0.3 + i * 0.08, 0.5)); p.position.set(1.4 - k * 0.4, 0.3 + i * 0.03, 0.4 + (1 - k) * 2); p.rotation.y = -0.4 + i * 0.07; });
+  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.6, 0.9, u), lerp(2.0, 2.4, u), lerp(3.4, 4.2, u)).add(hh(t)), V3(0.1, lerp(0.9, 1.4, u), 0), 45);
+  showLab('old', V3(-0.4, 1.15, 0), a + 0.2, Wi(177), t); showLab('dig', V3(0.75, 2.7, 0.2), Wi(186), b, t); showLab('news', V3(1.2, 1.1, 0.4), Wi(188), b, t); };
+SH.future = (t, a, b) => { motesAnim(t); browser.visible = true; browser.position.set(0, 1.7, 0); browser.rotation.set(0, 0, 0); browser.userData.page.material.map = pageTex.un; curHuman.visible = true;
+  curHuman.position.copy(bl(V3(Math.sin(t * 0.9) * 0.6, Math.cos(t * 0.7) * 0.35, 0.02))); shield.visible = true; shield.position.set(0, 1.7, -0.3); shield.scale.setScalar(E.back(P(t, a, 0.6)) * (1.1 + 0.05 * Math.sin(t * 3)));
+  shield.userData.hex.material.opacity = 0.25 + 0.15 * Math.sin(t * 5); shield.userData.face.material.opacity = 0.08;
+  scEl.textContent = (0.1 + 0.8 * E.out(P(t, Wi(198), 1.4))).toFixed(1); showFixed(scoreP, t, Wi(195), END + 1);
+  const u = E.io(P(t, a, b - a)); camLook(V3(lerp(0.3, 0, u), lerp(1.9, 1.8, u), lerp(5.0, 5.6, u)).add(hh(t)), V3(0, 1.6, 0), 45); showLab('bg', V3(0, 2.95, 0), Wi(198), END + 1, t); };
+const ORDER = ['intro', 'bots', 'name', 'click', 'images', 'botscan', 'train', 'books', 'future'];
 sfx(0.3, 'whooshS', 0.5); sfx(Wi(12) - 0.05, 'click', 1); sfx(Wi(12) + 0.1, 'scan', 0.4); sfx(Wi(12) + 0.9, 'success', 0.7);
 sfx(S.bots, 'robots', 0.7); sfx(Wi(29), 'pop', 0.5); sfx(Wi(32), 'pop', 0.5); sfx(Wi(34), 'pop', 0.5); sfx(Wi(39) - 0.3, 'shieldUp', 0.8); sfx(Wi(40), 'buzz', 0.5);
 [0, 1, 2, 3, 4, 5, 6].forEach(i => sfx(S.name + 0.05 + i * 0.07, 'tick', 0.4)); sfx(Wi(43) - 0.2, 'whooshS', 0.4);
 sfx(Wi(61), 'mouse', 0.6); sfx(Wi(69) + 0.3, 'click', 0.8); sfx(Wi(73), 'zipStraight', 0.7); sfx(Wi(77) + 0.2, 'click', 0.8); [80, 81, 83].forEach(i => sfx(Wi(i), 'popLow', 0.45)); sfx(Wi(85), 'success', 0.6);
-sfx(Wi(89), 'click', 0.6); sfx(Wi(89) + 0.2, 'click', 0.5); sfx(Wi(91), 'click', 0.6); sfx(Wi(103) - 0.3, 'whooshS', 0.5); sfx(Wi(104), 'sparkle', 0.6);
-sfx(Wi(113) - 0.2, 'pageFlip', 0.7); sfx(Wi(119) - 0.2, 'scan', 0.6); sfx(Wi(121), 'ding', 0.6); sfx(Wi(124) - 0.3, 'pageFlip', 0.5);
-sfx(Wi(130) - 0.2, 'robots', 0.6); sfx(Wi(132), 'tick', 0.4); sfx(Wi(134), 'buzz', 0.4); sfx(Wi(137) - 0.3, 'shieldUp', 0.6); sfx(Wi(143), 'check', 0.6);
+sfx(Wi(89), 'click', 0.6); sfx(Wi(89) + 0.2, 'click', 0.5); sfx(Wi(91), 'click', 0.6); sfx(Wi(96) - 0.2, 'whooshS', 0.5); sfx(Wi(104), 'check', 0.6); sfx(Wi(108) - 0.2, 'pop', 0.5); sfx(Wi(109), 'buzz', 0.45);
+sfx(Wi(117) - 0.1, 'robots', 0.6); sfx(Wi(124), 'shimmer', 0.5); [0, 1, 2, 3, 4].forEach(i => sfx(Wi(125) + i * 0.12, 'tick', 0.45)); sfx(Wi(135), 'popLow', 0.5); sfx(Wi(139), 'popLow', 0.5); sfx(Wi(141), 'mouse', 0.5); sfx(Wi(141) + 0.1, 'zipStraight', 0.5);
+sfx(Wi(145) - 0.25, 'shieldUp', 0.6); sfx(Wi(150), 'buzz', 0.4); sfx(Wi(153), 'scan', 0.5); sfx(Wi(158), 'buzz', 0.5);
+sfx(Wi(164) - 0.2, 'whooshS', 0.5); sfx(Wi(167), 'sparkle', 0.6);
+sfx(Wi(177) - 0.2, 'pageFlip', 0.7); sfx(Wi(183) - 0.2, 'scan', 0.6); sfx(Wi(185), 'ding', 0.6); sfx(Wi(188) - 0.3, 'pageFlip', 0.5);
+sfx(S.future, 'shieldUp', 0.6); sfx(Wi(198), 'check', 0.6);
 window.SFX = SFX;
 
 window.render = function (t) {
   reset(); renderer.toneMappingExposure = 1.0;   // reset every frame (the transition flash multiplies it)
   let k = 0; for (let i = 0; i < ORDER.length; i++) if (t >= (i === 0 ? 0 : S[ORDER[i]] - 0.02)) k = i;
   const name = ORDER[k], a = k === 0 ? 0 : S[name], b = k + 1 < ORDER.length ? S[ORDER[k + 1]] : END;
-  Object.values(LBL).forEach(L => (L.e.style.visibility = 'hidden')); [fullForm, raceP, scoreP].forEach(e => (e.style.visibility = 'hidden'));
+  Object.values(LBL).forEach(L => (L.e.style.visibility = 'hidden')); [fullForm, clickP, costP, scoreP].forEach(e => (e.style.visibility = 'hidden'));
   SH[name](t, a, b);
   const dip = Math.max(...ORDER.slice(1).map(n => pulse(t, S[n] - 0.09, 0.18)));
   renderer.toneMappingExposure *= 1 + dip * 1.3;

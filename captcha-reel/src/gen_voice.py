@@ -15,7 +15,7 @@ head = """# AUDIO PROFILE: Ravi
 ## THE SCENE: Ravi is chatting with a close friend who just got stuck on a CAPTCHA, explaining the secret behind it. Recorded for an Instagram reel.
 
 ### DIRECTOR'S NOTES
-Style: Warm, friendly, human and a little playful, like explaining a cool secret to a buddy. Natural everyday Telugu with smiles in the voice, never a news reader. Curious hook, a "here's the secret" tone on the mouse-movement part, genuine surprise on the AI-training and old-books facts, a slightly dramatic, impressed tone on the AI bots at the end.
+Style: Warm, friendly, human and a little playful, like explaining a cool secret to a buddy. Natural everyday Telugu with smiles in the voice, never a news reader. Curious hook, a "here's the secret" tone on the mouse-movement part, an honest "yes, they can!" surprise when admitting AI bots can solve the photos, a clear "here is the real purpose" tone, genuine surprise on the AI-training and old-books facts.
 Pace: Lively but relaxed reel pace, short natural pauses.
 Accent: Native Telugu (Hyderabad). English tech words said the way Telugu people normally say them; "I'm not a robot" said in natural Indian English.
 
