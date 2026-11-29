@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Chat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/chat.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="chat-head">
+      <span class="avatar" id="hAvatar"></span>
+      <div class="head-text">
+        <div class="head-name" id="hName">Loading…</div>
+        <div class="head-sub"><span class="online"></span><span id="hSub">Online</span></div>
+      </div>
+      <button class="icon-btn" id="newChat" title="Start a new conversation" aria-label="Start a new conversation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button class="icon-btn hidden" id="closeEmbed" title="Close" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+
+    <div class="preview-banner hidden" id="previewBanner">Private preview — only you can see this chat.</div>
+
+    <main class="messages" id="messages" aria-live="polite"></main>
+
+    <footer class="composer-wrap">
+      <div class="quick-actions" id="quickActions"></div>
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Type your question…" aria-label="Your message" maxlength="4000" enterkeyhint="send"></textarea>
+        <button type="submit" class="send" id="send" aria-label="Send" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9Z"/></svg>
+        </button>
+      </form>
+      <div class="powered">AI assistant · may make mistakes, please verify important details · <a href="/" target="_blank" rel="noopener">AskBase</a></div>
+    </footer>
+  </div>
+
+  <div class="unavailable hidden" id="unavailable">
+    <div>
+      <div class="ua-icon">💬</div>
+      <h1>This chatbot isn't available</h1>
+      <p>The link may be incorrect, or the chatbot is not published right now.</p>
+    </div>
+  </div>
+
+  <script src="/vendor/purify.js"></script>
+  <script src="/vendor/marked.js"></script>
+  <script src="/chat.js"></script>
+</body>
+</html>

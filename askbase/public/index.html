@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AskBase</title>
+  <meta name="description" content="Upload your company documents and get a professional AI chatbot that answers customers from your knowledge — with a shareable public link." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 18px; }
+    .grad { background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: 19px; color: var(--muted); max-width: 540px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .demo { position: relative; }
+    .demo .card { overflow: hidden; border-radius: 20px; box-shadow: var(--shadow-lg); }
+    .d-head { background: #4f46e5; color: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+    .d-av { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.2); display: grid; place-items: center; font-weight: 800; }
+    .d-body { padding: 18px; background: var(--surface-2); display: flex; flex-direction: column; gap: 12px; }
+    .b { padding: 10px 14px; border-radius: 16px; max-width: 88%; font-size: 14.5px; }
+    .b.bot { background: var(--surface); border: 1px solid var(--border); border-top-left-radius: 5px; }
+    .b.me { background: #4f46e5; color: #fff; align-self: flex-end; border-top-right-radius: 5px; }
+    .b table { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+    .b td, .b th { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+    .float-badge { position: absolute; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); border-radius: 12px; padding: 8px 12px; font-weight: 600; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+    .section { padding: 56px 0; }
+    .section h2 { font-size: clamp(26px, 3.4vw, 36px); text-align: center; letter-spacing: -0.02em; }
+    .section .sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 36px; font-size: 17px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .steps .card { padding: 26px; }
+    .num { width: 36px; height: 36px; border-radius: 11px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-weight: 800; margin-bottom: 14px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .features .card { padding: 22px; }
+    .features h3 { font-size: 16px; }
+    .features p { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .emoji { font-size: 26px; margin-bottom: 8px; display: block; }
+    .formats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
+    .formats span { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-weight: 600; font-size: 13px; }
+    .final { text-align: center; padding: 48px 24px; border-radius: 24px; background: linear-gradient(135deg, #4f46e5, #7c3aed 60%, #db2777); color: #fff; }
+    .final h2 { color: #fff; }
+    .final p { opacity: .9; font-size: 17px; }
+    .final .btn { background: #fff; color: #4f46e5; border-color: #fff; }
+    footer { text-align: center; color: var(--faint); font-size: 13px; padding: 30px 0 40px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .steps, .features { grid-template-columns: 1fr; }
+      .float-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>AskBase</a>
+      <span class="spacer"></span>
+      <a class="btn ghost sm" href="/app">Sign in</a>
+      <a class="btn primary sm" href="/app?mode=signup">Get started</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:0">
+    <section class="hero">
+      <div>
+        <span class="badge built">AI chatbot builder for every organization</span>
+        <h1 style="margin-top:14px">Turn your documents into a <span class="grad">24/7 professional assistant.</span></h1>
+        <p class="lead">Upload brochures, price lists, FAQs, policies, posters or your website. Click <strong>Build</strong>. Share one link. Your customers get instant, accurate answers in their own language.</p>
+        <div class="cta">
+          <a class="btn primary lg" href="/app?mode=signup">Build your chatbot — free</a>
+          <a class="btn lg" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="demo" aria-hidden="true">
+        <div class="card">
+          <div class="d-head"><span class="d-av">AA</span><div><strong>Acme Academy Assistant</strong><div style="font-size:13px;opacity:.85">Courses, fees & admissions</div></div></div>
+          <div class="d-body">
+            <div class="b bot">Hi! 👋 I can help you with our courses, fees, batches and admissions. What would you like to know?</div>
+            <div class="b me">I'm a fresher and a bit nervous. Which course is good for a first job, and how much is it?</div>
+            <div class="b bot">That's completely normal — lots of our students start exactly where you are! For a first IT job, two popular options are:
+              <table><tr><th>Course</th><th>Duration</th><th>Fee</th></tr><tr><td>Web Development</td><td>60 days</td><td>₹18,000</td></tr><tr><td>Software Testing</td><td>45 days</td><td>₹15,000</td></tr></table>
+              <div style="margin-top:6px">Would you prefer coding or testing? I can suggest the best fit.</div></div>
+          </div>
+        </div>
+        <div class="float-badge" style="top:-14px;right:-10px">🌐 Replies in any language</div>
+        <div class="float-badge" style="bottom:-16px;left:-14px">✅ Answers only from your data</div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2>Live in three steps</h2>
+      <p class="sub">No code, no training, no setup calls. If you can upload a file, you can launch a chatbot.</p>
+      <div class="steps">
+        <div class="card"><div class="num">1</div><h3>Upload your knowledge</h3><p class="muted">Drag in PDFs, Word, Excel, PowerPoint, images of posters or fee charts, text notes, or import web pages.</p></div>
+        <div class="card"><div class="num">2</div><h3>Click "Build my chatbot"</h3><p class="muted">AskBase reads everything, learns your organization, and writes a welcome message and suggested questions.</p></div>
+        <div class="card"><div class="num">3</div><h3>Publish & share the link</h3><p class="muted">Get a public link, QR code and website widget. Share it on WhatsApp, social media, email or print.</p></div>
+      </div>
+      <div class="formats"><span>PDF</span><span>Word .docx</span><span>Excel .xlsx</span><span>CSV</span><span>PowerPoint .pptx</span><span>Images (JPG/PNG)</span><span>Scanned PDFs</span><span>Text & Markdown</span><span>Web pages</span></div>
+    </section>
+
+    <section class="section">
+      <h2>Acts like your best front-desk professional</h2>
+      <p class="sub">Grounded in your knowledge, warm in tone, and honest when it doesn't know.</p>
+      <div class="features">
+        <div class="card"><span class="emoji">🎯</span><h3>Accurate, grounded answers</h3><p>Uses only your uploaded knowledge. Never invents prices or policies — and says so when something isn't covered.</p></div>
+        <div class="card"><span class="emoji">💛</span><h3>Understands feelings</h3><p>Recognizes confusion, worry or frustration, responds with empathy, and guides people to the next step.</p></div>
+        <div class="card"><span class="emoji">🗣️</span><h3>Any language</h3><p>Replies in the visitor's language — including mixed languages like Hinglish — and understands typos and follow-ups.</p></div>
+        <div class="card"><span class="emoji">📞</span><h3>Captures leads</h3><p>A built-in "Request a callback" form collects names and phone numbers for your team, exportable to CSV.</p></div>
+        <div class="card"><span class="emoji">📊</span><h3>See what people ask</h3><p>Read every conversation, track helpful-answer ratings, and spot gaps to add to your knowledge.</p></div>
+        <div class="card"><span class="emoji">🎨</span><h3>Your brand</h3><p>Custom name, colors, avatar, personality and instructions. Embed it on your website with one line.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="final">
+        <h2>Give every customer an instant answer.</h2>
+        <p>Build your organization's chatbot in minutes.</p>
+        <a class="btn lg" href="/app?mode=signup">Get started</a>
+      </div>
+    </section>
+  </main>
+  <footer>AskBase · Knowledge-grounded AI assistants for every organization</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "askbase",
+  "version": "1.0.0",
+  "description": "Build a knowledge-grounded AI chatbot from your company documents and publish it with a shareable link",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "cookie-parser": "^1.4.7",
+    "dompurify": "^3.5.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "html-to-text": "^10.0.1",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.0",
+    "marked": "^18.3.0",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "unpdf": "^2.2.3"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
