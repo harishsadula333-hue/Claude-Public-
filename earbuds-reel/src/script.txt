@@ -1,12 +1,20 @@
 # Token = spoken|shown (underscore in shown = space). Plain token = same both.
 #intro
 ఒక్క వైర్ కూడా లేకుండా, ఈ చిన్న Earbuds లోకి పాట ఎలా వస్తుంది? ఈ బుల్లి Buds లోపల, ఒక చిన్న ప్రపంచమే ఉంది!
-#bt
-మీ Phone పాటని, Digital Data గా మార్చి, Compress చేసి, Bluetooth Radio Waves ద్వారా పంపిస్తుంది. ఈ Signal, సెకనుకు పదహారువందల|1600 సార్లు Channel మారుస్తూ వెళ్తుంది. అందుకే Disturbance తక్కువ!
-#inside
-Bud లోని చిన్న Antenna, ఆ Signal ని పట్టుకుంటుంది. Bluetooth Chip దాన్ని Decode చేస్తుంది. DAC అనే భాగం, ఆ Digital Data ని, మళ్ళీ Electric Signal గా మారుస్తుంది.
+#sample
+మీ పాట అసలు, Numbers రూపంలో ఉంటుంది. Sound Wave ని, సెకనుకు నలభై-నాలుగు-వేల-వంద|44,100 సార్లు కొలిచి, ప్రతిసారీ ఒక Number గా Save చేస్తారు.
+#compress
+కానీ Bluetooth లో, అంత Data ఒకేసారి పంపలేం. అందుకే Codec అనే Software, మన చెవికి వినిపించని Sounds ని తీసేసి, Data ని నాలుగైదు రెట్లు చిన్నగా చేస్తుంది.
+#packets
+తర్వాత ఆ Data ని, చిన్న చిన్న Packets గా విడగొడుతుంది. ప్రతి Packet లో, ఏ Bud కి వెళ్ళాలో చెప్పే Address, తప్పుల్ని కనిపెట్టే Check Code ఉంటాయి.
+#radio
+ఈ Packets, 2.4GHz|2.4_GHz Radio Waves మీద ప్రయాణిస్తాయి. Wave లో వచ్చే చిన్న చిన్న మార్పులే, సున్నాలు,|0, ఒకట్లు.|1. Disturbance రాకుండా, Signal సెకనుకు 1600 సార్లు Channel మారుస్తుంది!
+#decode
+Bud లోని Antenna, ఈ Waves ని పట్టుకుంటుంది. Bluetooth Chip, Packets ని Check చేసి, సరైన వరుసలో పేర్చి, మళ్ళీ పాత Numbers గా మారుస్తుంది.
+#dac
+తర్వాత DAC, ఆ Numbers ని, మెట్లు మెట్లుగా ఉండే Voltage గా మార్చి, Smooth Wave గా చేస్తుంది. Amplifier ఆ Signal ని పెద్దది చేస్తుంది.
 #speaker
-ఆ కరెంట్, Magnet దగ్గర ఉన్న చిన్న Coil లోకి వెళ్తుంది. Coil ముందుకి, వెనక్కి కదిలి, సన్నని Diaphragm ని కదిలిస్తుంది. ఆ కదలిక గాలిలో Waves గా మారి, మనకి పాటలా వినిపిస్తుంది!
+ఆ కరెంట్, Magnet దగ్గర ఉన్న చిన్న Coil లోకి వెళ్తుంది. Coil ముందుకి, వెనక్కి కదిలి, సన్నని Diaphragm ని కదిలిస్తుంది. ఆ కదలిక గాలిలో Waves గా మారి, మనకి పాటలా వినిపిస్తుంది! ఈ మొత్తం ప్రయాణం, సెకనులో చిన్న భాగంలోనే పూర్తవుతుంది!
 #two
 మరి రెండు Buds కి ఎలా? కొన్నింట్లో, ఒక Bud రెండో దానికి పంపిస్తుంది. కొత్తవాటిలో, Phone నేరుగా రెండిటికీ పంపిస్తుంది.
 #anc

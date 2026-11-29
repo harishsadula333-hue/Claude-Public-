@@ -400,10 +400,10 @@ def main():
     S = {s["name"]: s["t"] for s in tl["scenes"]}
     W = [w["t"] for w in tl["words"]]
     sections = {
-        "kick": [(S["bt"], S["anc"] - 0.05), (S["case"], dur - 1.45)], "clap": [(S["inside"], S["anc"] - 0.05), (S["case"], dur - 1.45)],
+        "kick": [(S["sample"], S["anc"] - 0.05), (S["case"], dur - 1.45)], "clap": [(S["compress"], S["anc"] - 0.05), (S["case"], dur - 1.45)],
         "hat": [(0.5, dur - 1.45)], "hat2": [(S["speaker"], S["two"])],
         "bass": [(0.5, dur - 1.4)], "pad": [(0, dur - 1.2)], "arp": [(0.0, dur - 1.45)],
-        "crash": [(S["bt"] - 0.02, 0), (S["speaker"] - 0.02, 0), (S["case"] - 0.02, 0)],
+        "crash": [(S["sample"] - 0.02, 0), (S["speaker"] - 0.02, 0), (S["case"] - 0.02, 0)],
     }
     mL, mR = music(dur, sections)
     # hard gate for the break, with tiny fades
