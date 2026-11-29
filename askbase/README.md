@@ -97,6 +97,49 @@ To work on the UI without any AI, run `LLM_MOCK=1 npm start`. Mock answers just 
 | `FULL_CONTEXT_CHAR_LIMIT` | per provider | Above this size, switch from full context to retrieval |
 | `MAX_UPLOAD_MB` | `25` | Per-file upload limit |
 
+## Run 100% free with Ollama (on your own computer)
+
+With Ollama, **both the AI and the app run on your computer**. Nothing is sent to an AI company and there's no usage limit. But your computer is the server: **the public link only works while it is on, awake and online**.
+
+**1. Install Ollama and a model.** Download it from [ollama.com](https://ollama.com), then pick a model that fits your RAM:
+
+| Laptop RAM | Model | Command |
+|---|---|---|
+| 8 GB | Gemma 3 4B (reads images) | `ollama pull gemma3:4b` |
+| 16 GB or more | Gemma 3 12B (better answers, reads images) | `ollama pull gemma3:12b` |
+
+**2. Give the model enough memory for your knowledge.** Ollama's default context window is small. Set this environment variable, then restart Ollama:
+- Windows: open **Edit the system environment variables**, add `OLLAMA_CONTEXT_LENGTH` = `16384`, then quit Ollama from the tray and reopen it.
+- Mac/Linux: run `launchctl setenv OLLAMA_CONTEXT_LENGTH 16384` (Mac), or add `Environment="OLLAMA_CONTEXT_LENGTH=16384"` to the ollama service (Linux).
+
+**3. Configure AskBase** (`.env`):
+```
+LLM_PROVIDER=ollama
+LLM_MODEL=gemma3:4b
+FULL_CONTEXT_CHAR_LIMIT=30000
+```
+With a 16K context window, 30,000 characters of knowledge fit in every answer. That's plenty for a fee list plus a brochure. Larger knowledge bases switch to retrieval automatically.
+
+**4. Run it:** `npm start` → http://localhost:3000.
+
+Small local models read dense images less reliably than cloud models. After uploading an image, open it and check the numbers. For the most accurate prices, paste your fee list as text or upload it as an Excel or CSV file.
+
+### Publishing from your laptop
+
+`localhost` links only work on your own computer. To give the public a link, use a free tunnel:
+
+```bash
+# install cloudflared: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+cloudflared tunnel --url http://localhost:3000
+```
+
+It prints an address like `https://random-words.trycloudflare.com`. Open the Studio **through that address** (or set `PUBLIC_BASE_URL` to it) so the share link, QR code and widget use it. This quick address changes every time you restart `cloudflared`. For a permanent address, create a named Cloudflare Tunnel on your own domain (free with a domain).
+
+Keep in mind:
+- Turn off sleep/hibernate while the chatbot should be available, and keep `npm start`, Ollama and `cloudflared` running.
+- On a laptop without a strong GPU, an answer can take 5–30 seconds, and visitors are served one at a time.
+- To keep it online 24/7 without your laptop, either run the same setup on an always-on machine (a spare PC or a cloud server with 8–16 GB RAM), or use a free cloud AI key (Gemini or Groq) and host the app online.
+
 ## Deploying
 
 AskBase is a single Node process with an embedded SQLite database (`node:sqlite`). The only external service it needs is your chosen AI provider.
