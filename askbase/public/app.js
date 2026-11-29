@@ -174,7 +174,7 @@ async function renderHome() {
   const { bots } = await api('/api/bots');
   const llm = state.status.llm;
   view.innerHTML = `
-    ${!llm.available ? `<div class="alert warn"><strong>AI engine not configured.</strong> Set <code>ANTHROPIC_API_KEY</code> on the server to enable building and chatting.</div>` : ''}
+    ${!llm.available ? `<div class="alert warn"><strong>AI engine not configured.</strong> Add an API key to the server's <code>.env</code> file (a free <code>GEMINI_API_KEY</code> or <code>GROQ_API_KEY</code> works, or <code>ANTHROPIC_API_KEY</code>), then restart.</div>` : ''}
     <div class="page-head">
       <div><h1>Your chatbots</h1><p class="muted">Each chatbot learns from its own knowledge base and gets its own public link.</p></div>
       <button class="btn primary" id="newBot">${ICONS.plus} New chatbot</button>

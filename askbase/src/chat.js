@@ -94,7 +94,7 @@ export function buildRequest(bot, history, userText) {
   } else {
     mode = 'retrieval';
     const recentUser = history.filter((m) => m.role === 'user').slice(-2).map((m) => m.content).join(' ');
-    const hits = search(getIndex(bot), `${userText} ${userText} ${recentUser}`);
+    const hits = search(getIndex(bot), `${userText} ${userText} ${recentUser}`, config.retrievalChunks);
     const excerpts = hits.length
       ? hits.map((h) => `<excerpt source="${escapeAttr(h.source)}">\n${h.text}\n</excerpt>`).join('\n')
       : '(no matching passages found)';

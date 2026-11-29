@@ -1,7 +1,12 @@
-// All Claude API calls live here: visitor chat (streamed), document/image
+// All AI calls live here: visitor chat (streamed), document/image
 // transcription, and the "build" step that profiles a knowledge base.
+// Claude goes through the Anthropic SDK; free/local providers (Gemini, Groq,
+// OpenRouter, Ollama) go through the OpenAI-compatible client.
 import Anthropic from '@anthropic-ai/sdk';
-import { config } from './config.js';
+import { config, provider } from './config.js';
+import { complete, systemText, parseJsonLoose, ProviderError } from './openai-compat.js';
+
+const isClaude = provider.name === 'anthropic';
 
 let client = null;
 function getClient() {
@@ -10,16 +15,24 @@ function getClient() {
 }
 
 export function llmStatus() {
-  if (config.mock) return { available: true, mock: true, model: 'mock' };
-  const hasCreds = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
-  return { available: hasCreds, mock: false, model: config.model };
+  if (config.mock) return { available: true, mock: true, provider: 'mock', model: 'mock' };
+  const hasCreds = isClaude
+    ? Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN)
+    : Boolean((provider.apiKey || provider.noKey) && provider.model && provider.baseUrl);
+  return { available: hasCreds, mock: false, provider: provider.label, model: provider.model };
 }
 
 export class LlmUnavailableError extends Error {
   constructor() {
-    super('The AI engine is not configured. Set ANTHROPIC_API_KEY on the server.');
+    super(isClaude
+      ? 'The AI engine is not configured. Set an API key in .env (ANTHROPIC_API_KEY, or a free GEMINI_API_KEY / GROQ_API_KEY).'
+      : `The AI engine (${provider.label}) is not configured. Check the API key and LLM_MODEL in .env.`);
   }
 }
+
+// Builds use the whole knowledge base on Claude; smaller-context providers get
+// a bounded slice (enough to write the profile and suggested questions).
+export const profileCharLimit = isClaude ? 1_500_000 : Math.max(config.fullContextCharLimit, 12_000);
 
 function ensureAvailable() {
   if (!llmStatus().available) throw new LlmUnavailableError();
@@ -75,11 +88,20 @@ async function runStream(extra, { onText, signal } = {}) {
 }
 
 export function isLlmError(err) {
-  return err instanceof LlmUnavailableError || err instanceof Anthropic.APIError;
+  return err instanceof LlmUnavailableError || err instanceof Anthropic.APIError || err instanceof ProviderError;
 }
 
 export function friendlyError(err) {
   if (err instanceof LlmUnavailableError) return err.message;
+  if (err instanceof ProviderError) {
+    console.error(`[llm] ${provider.label} error ${err.status}: ${err.message}`);
+    if (err.status === 401 || err.status === 403) return 'The AI provider rejected the server API key.';
+    if (err.status === 429) return 'The assistant is very busy right now (free-tier limit reached). Please try again in a minute.';
+    if (err.status === 404) return 'The configured AI model was not found. Check LLM_MODEL in .env.';
+    if (err.status === 400 || err.status === 413) return 'The request was too large or not accepted by the AI provider.';
+    if (err.status === 0) return err.message;
+    return 'The AI engine had a temporary problem. Please try again.';
+  }
   if (err instanceof Anthropic.AuthenticationError) return 'The AI engine rejected the server API key.';
   if (err instanceof Anthropic.RateLimitError) return 'The assistant is very busy right now. Please try again in a moment.';
   if (err instanceof Anthropic.BadRequestError) return 'The request could not be processed.';
@@ -94,6 +116,11 @@ export function friendlyError(err) {
  */
 export async function streamChat({ system, messages, onText, signal }) {
   if (config.mock) return mockStream({ system, messages, onText });
+  if (!isClaude) {
+    ensureAvailable();
+    const { text, finishReason } = await complete({ system: systemText(system), messages, onText, signal });
+    return { text, stopReason: finishReason || 'end_turn', replaced: false, usage: {} };
+  }
   const { message, streamed } = await runStream(
     {
       max_tokens: 4000,
@@ -127,11 +154,29 @@ async function transcribe(contentBlock) {
   return finalText(message).trim();
 }
 
-export function transcribeImage(buffer, mediaType) {
+export async function transcribeImage(buffer, mediaType) {
+  if (!config.mock && !isClaude) {
+    ensureAvailable();
+    const { text } = await complete({
+      model: provider.visionModel || provider.model,
+      maxTokens: Math.max(provider.maxTokens, 4000),
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'text', text: TRANSCRIBE_PROMPT },
+          { type: 'image_url', image_url: { url: `data:${mediaType};base64,${buffer.toString('base64')}` } },
+        ],
+      }],
+    });
+    return text.trim();
+  }
   return transcribe({ type: 'image', source: { type: 'base64', media_type: mediaType, data: buffer.toString('base64') } });
 }
 
 export function transcribePdf(buffer) {
+  if (!config.mock && !isClaude) {
+    throw new Error('This PDF is scanned (no selectable text). Upload its pages as JPG/PNG images, or paste the text instead.');
+  }
   return transcribe({
     type: 'document',
     source: { type: 'base64', media_type: 'application/pdf', data: buffer.toString('base64') },
@@ -176,14 +221,34 @@ export async function generateProfile(knowledgeText) {
       contact_info: '',
     };
   }
+  const instructions =
+    'You set up customer-facing assistants for organizations. Read the organization documents and produce the assistant profile. Use only facts from the documents. Write the welcome message and questions in the main language of the documents.';
+  if (!isClaude) {
+    ensureAvailable();
+    const fields = Object.entries(PROFILE_SCHEMA.properties)
+      .map(([k, v]) => `- "${k}" (${v.type === 'array' ? 'array of strings' : 'string'}): ${v.description}`)
+      .join('\n');
+    const { text } = await complete({
+      system: `${instructions}\n\nRespond with ONLY a JSON object (no markdown) with exactly these keys:\n${fields}`,
+      messages: [{ role: 'user', content: `<documents>\n${knowledgeText}\n</documents>\n\nProduce the assistant profile JSON for this organization.` }],
+      maxTokens: Math.max(provider.maxTokens, 2000),
+      json: true,
+    });
+    const p = parseJsonLoose(text);
+    const str = (v) => (typeof v === 'string' ? v : '');
+    const list = (v) => (Array.isArray(v) ? v.map(String) : []);
+    return {
+      company_name: str(p.company_name), tagline: str(p.tagline), summary: str(p.summary), welcome_message: str(p.welcome_message),
+      starter_questions: list(p.starter_questions), topics: list(p.topics), contact_info: str(p.contact_info),
+    };
+  }
   const { message } = await runStream({
     max_tokens: 8000,
     output_config: {
       effort: 'medium',
       format: { type: 'json_schema', schema: PROFILE_SCHEMA },
     },
-    system:
-      'You set up customer-facing assistants for organizations. Read the organization documents and produce the assistant profile. Use only facts from the documents. Write the welcome message and questions in the main language of the documents.',
+    system: instructions,
     messages: [
       {
         role: 'user',

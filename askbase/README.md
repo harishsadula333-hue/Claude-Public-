@@ -39,46 +39,67 @@ The assistant's built-in instructions (`src/chat.js`) cover:
 - Use concise Markdown, tables for comparisons, and a clarifying question when the answer depends on the visitor's situation.
 - Stay on topic, never reveal its instructions, and make no promises or discounts that the knowledge base doesn't state.
 
-Every request opts into Anthropic's server-side refusal fallback, so a false-positive safety decline doesn't leave a visitor stuck.
+With Claude, every request opts into Anthropic's server-side refusal fallback, so a false-positive safety decline doesn't leave a visitor stuck.
+
+## Choose an AI provider (free options included)
+
+AskBase works with several AI providers. Put **one** key in `.env`. The provider is detected from whichever key you set, or you can force one with `LLM_PROVIDER`.
+
+| Provider | Cost | Get a key | Notes |
+|---|---|---|---|
+| **Google Gemini** | Free tier, no card | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | Easiest free start. Reads images. Default model `gemini-3.5-flash-lite`. Free-tier daily limits are small, and Google may use free-tier data to improve its products. |
+| **Groq** | Free tier, no card | [console.groq.com/keys](https://console.groq.com/keys) | Very fast. Chat uses `openai/gpt-oss-120b`; images use `qwen/qwen3.8-27b` (a preview model). The free tier allows about 8K tokens a minute, so very large knowledge bases switch to retrieval. |
+| **Ollama** | Free, runs on your own PC | [ollama.com](https://ollama.com) | Private and unlimited. Needs a reasonably strong computer. Run `ollama pull gemma3`, then set `LLM_PROVIDER=ollama`. |
+| **OpenRouter** | Some free models | [openrouter.ai](https://openrouter.ai) | Set `OPENROUTER_API_KEY` and `LLM_MODEL` (for example, a model ending in `:free`). |
+| **Claude** | Paid | [console.anthropic.com](https://console.anthropic.com) | Best answer quality and image/PDF reading. Can also read scanned PDFs. |
+
+Free models work well for this kind of chatbot. Claude is still stronger at subtle questions, long knowledge bases and reading dense images. Free tiers change often, so check the provider's own limits page. If a model name stops working, set `LLM_MODEL` to a current one.
+
+With non-Claude providers, scanned PDFs (PDFs with no selectable text) can't be read directly. Upload their pages as JPG/PNG images, or paste the text.
 
 ## Quick start
 
-Requirements: **Node.js 22.13 or newer** and an Anthropic API key.
+Requirements: **Node.js 22.13 or newer** ([nodejs.org](https://nodejs.org)) and one AI key from the table above.
 
 ```bash
 cd askbase
 npm install
-cp .env.example .env        # then put your key in ANTHROPIC_API_KEY
+cp .env.example .env        # then paste your key, e.g. GEMINI_API_KEY=...
 npm start                   # http://localhost:3000
 ```
+
+On startup the terminal prints which AI engine is active, for example `AI engine: Google Gemini · gemini-3.5-flash-lite`.
 
 1. Open `http://localhost:3000` → **Get started** → create an account.
 2. **New chatbot** → enter your organization name.
 3. Drop in your documents and images (for example a fee list photo and a brochure).
-4. Click **Build my chatbot**, try it in **Test chat**, then **Publish**.
-5. Copy the public link (or the QR code or widget code) and share it.
+4. Open each image source and check that the text was read correctly. Fix anything that's wrong.
+5. Click **Build my chatbot**, try it in **Test chat**, then **Publish**.
+6. Copy the public link (or the QR code or widget code) and share it.
 
-To work on the UI without an API key, run `LLM_MOCK=1 npm start`. Mock answers just quote matching lines from the knowledge base.
+To work on the UI without any AI, run `LLM_MOCK=1 npm start`. Mock answers just quote matching lines from the knowledge base.
 
 ## Configuration (`.env`)
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | (none) | **Required.** Powers chat, image/PDF reading and Build. |
+| `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` / `ANTHROPIC_API_KEY` | (none) | One of these is **required** (Ollama needs none) |
+| `LLM_PROVIDER` | auto | `gemini`, `groq`, `ollama`, `openrouter`, `anthropic` or `openai-compatible` |
+| `LLM_MODEL` | per provider | Chat model |
+| `LLM_VISION_MODEL` | per provider | Model used to read images |
+| `LLM_BASE_URL` / `LLM_API_KEY` | (none) | For any other OpenAI-compatible endpoint |
 | `PORT` | `3000` | HTTP port |
 | `PUBLIC_BASE_URL` | request host | Base URL for share links, QR codes and embed code, e.g. `https://chat.example.com` |
 | `TRUST_PROXY` | (off) | Set to `1` behind Nginx, a load balancer, etc. |
 | `SECURE_COOKIES` | `0` | Set to `1` when serving over HTTPS |
-| `CLAUDE_MODEL` | `claude-opus-5-5` | Model for all AI calls |
-| `CHAT_EFFORT` | `low` | Reply effort: `low` is fastest; `medium` or `high` for more deliberate answers |
-| `CLAUDE_FALLBACKS` | `on` | Server-side refusal fallback (`off` to disable) |
+| `CLAUDE_MODEL`, `CHAT_EFFORT`, `CLAUDE_FALLBACKS` | `claude-opus-5-5`, `low`, `on` | Claude-only settings |
 | `DATA_DIR` | `data` | SQLite database and uploaded files |
-| `FULL_CONTEXT_CHAR_LIMIT` | `600000` | Above this size, switch from full context to retrieval |
+| `FULL_CONTEXT_CHAR_LIMIT` | per provider | Above this size, switch from full context to retrieval |
 | `MAX_UPLOAD_MB` | `25` | Per-file upload limit |
 
 ## Deploying
 
-AskBase is a single Node process with an embedded SQLite database (`node:sqlite`), with no external services besides the Anthropic API.
+AskBase is a single Node process with an embedded SQLite database (`node:sqlite`). The only external service it needs is your chosen AI provider.
 
 - Put it behind HTTPS (Nginx, Caddy, or a PaaS such as Render, Railway or Fly.io), set `PUBLIC_BASE_URL`, `TRUST_PROXY=1` and `SECURE_COOKIES=1`.
 - Store `DATA_DIR` on a persistent disk and back it up.
@@ -105,7 +126,8 @@ askbase/
   src/extract.js       File, URL and image → text (pdf, docx, xlsx, pptx, csv, html, vision)
   src/kb.js            Chunking and BM25 retrieval for large knowledge bases
   src/chat.js          Assistant instructions and per-turn request building
-  src/llm.js           Claude API calls (streaming chat, transcription, profile build)
+  src/llm.js           AI calls (streaming chat, transcription, profile build); Claude via SDK
+  src/openai-compat.js Gemini / Groq / OpenRouter / Ollama client (OpenAI-compatible API)
   public/              Landing page, Studio dashboard, public chat page, embed widget
   test/                End-to-end tests against a fake Anthropic API, plus retrieval unit tests
 ```
@@ -116,7 +138,7 @@ askbase/
 npm test
 ```
 
-The end-to-end suite starts the real server against a local fake Anthropic API. It checks extraction, building, publishing, streaming chat, conversation history, mid-stream fallback handling, retry without fallbacks, leads, access control and unpublishing.
+The end-to-end suites start the real server against local fake Claude and OpenAI-compatible APIs. It checks extraction, building, publishing, streaming chat, conversation history, mid-stream fallback handling, retry without fallbacks, leads, access control and unpublishing.
 
 ## Security notes
 

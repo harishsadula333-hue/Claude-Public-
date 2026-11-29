@@ -106,7 +106,7 @@ before(async () => {
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'askbase-test-'));
   app = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'server.js'], {
     cwd: root,
-    env: { ...process.env, PORT: String(APP_PORT), DATA_DIR: dataDir, ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: `http://localhost:${FAKE_PORT}`, LLM_MOCK: '' },
+    env: { ...process.env, LLM_PROVIDER: 'anthropic', PORT: String(APP_PORT), DATA_DIR: dataDir, ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: `http://localhost:${FAKE_PORT}`, LLM_MOCK: '' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   app.stderr.on('data', (d) => process.stderr.write(d));

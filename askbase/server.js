@@ -11,7 +11,7 @@ import { config, rootDir } from './src/config.js';
 import { one, all, run, newId, now, randomCode, tx } from './src/db.js';
 import { requireUser, currentUser, signup, login, createSession, destroySession, httpError } from './src/auth.js';
 import { extractFile, extractUrl, cleanText, SUPPORTED_EXTENSIONS } from './src/extract.js';
-import { llmStatus, streamChat, generateProfile, friendlyError, isLlmError } from './src/llm.js';
+import { llmStatus, streamChat, generateProfile, friendlyError, isLlmError, profileCharLimit } from './src/llm.js';
 import { buildRequest, publicBotView, parseList, PERSONA_KEYS } from './src/chat.js';
 import { readySources } from './src/kb.js';
 
@@ -342,7 +342,7 @@ app.post('/api/bots/:id/build', requireUser, wrap(async (req, res) => {
   let kb = '';
   for (const s of sources) {
     const piece = `<document title="${s.name.replace(/"/g, "'")}">\n${s.content}\n</document>\n`;
-    if (kb.length + piece.length > 1_500_000) { kb += piece.slice(0, Math.max(0, 1_500_000 - kb.length)); break; }
+    if (kb.length + piece.length > profileCharLimit) { kb += piece.slice(0, Math.max(0, profileCharLimit - kb.length)); break; }
     kb += piece;
   }
   let profile;
@@ -596,5 +596,7 @@ app.use((err, req, res, next) => {
 app.listen(config.port, () => {
   const llm = llmStatus();
   console.log(`AskBase running at http://localhost:${config.port}`);
-  console.log(llm.mock ? 'AI engine: MOCK mode (LLM_MOCK=1)' : llm.available ? `AI engine: ${llm.model}` : 'WARNING: ANTHROPIC_API_KEY is not set — chat, image reading and Build will not work.');
+  if (llm.mock) console.log('AI engine: MOCK mode (LLM_MOCK=1)');
+  else if (llm.available) console.log(`AI engine: ${llm.provider} · ${llm.model}`);
+  else console.log(`WARNING: AI engine (${llm.provider}) is not configured — set an API key in .env. Chat, image reading and Build will not work.`);
 });
