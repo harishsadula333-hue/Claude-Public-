@@ -1,0 +1,15 @@
+# Token = spoken|shown (underscore in shown = space). Plain token = same both.
+#intro
+ఒక్క వైర్ కూడా లేకుండా, ఈ చిన్న Earbuds లోకి పాట ఎలా వస్తుంది? ఈ బుల్లి Buds లోపల, ఒక చిన్న ప్రపంచమే ఉంది!
+#bt
+మీ Phone పాటని, Digital Data గా మార్చి, Compress చేసి, Bluetooth Radio Waves ద్వారా పంపిస్తుంది. ఈ Signal, సెకనుకు పదహారువందల|1600 సార్లు Channel మారుస్తూ వెళ్తుంది. అందుకే Disturbance తక్కువ!
+#inside
+Bud లోని చిన్న Antenna, ఆ Signal ని పట్టుకుంటుంది. Bluetooth Chip దాన్ని Decode చేస్తుంది. DAC అనే భాగం, ఆ Digital Data ని, మళ్ళీ Electric Signal గా మారుస్తుంది.
+#speaker
+ఆ కరెంట్, Magnet దగ్గర ఉన్న చిన్న Coil లోకి వెళ్తుంది. Coil ముందుకి, వెనక్కి కదిలి, సన్నని Diaphragm ని కదిలిస్తుంది. ఆ కదలిక గాలిలో Waves గా మారి, మనకి పాటలా వినిపిస్తుంది!
+#two
+మరి రెండు Buds కి ఎలా? కొన్నింట్లో, ఒక Bud రెండో దానికి పంపిస్తుంది. కొత్తవాటిలో, Phone నేరుగా రెండిటికీ పంపిస్తుంది.
+#anc
+Noise Cancellation లో, బయటి శబ్దాన్ని Mic వింటుంది. Chip దానికి సరిగ్గా వ్యతిరేకమైన Sound Wave తయారుచేస్తుంది. రెండూ కలిసి, శబ్దం మాయమవుతుంది!
+#case
+Case లోని పెద్ద Battery, Magnets తో అతుక్కున్న Buds ని Charge చేస్తుంది. చెవిలో పెట్టగానే, Sensor గుర్తించి, పాట Play చేస్తుంది!
