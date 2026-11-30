@@ -43,6 +43,28 @@ All items are phone videos (`.MOV`/`.mp4`) except 5 JPG photos. There are **no d
 
 This segment can be used for the **35–45 s "business activities"** slot, or part of the 25–35 s branding slot. Caption it honestly, for example "Sundarlysh buffet service at a client event".
 
+
+## 3b. 45-second event showcase (`sundarlysh_45s.mp4`)
+
+1920×1080, 30 fps, 45.0 s. Landscape clips only, plain cuts, original ambient audio at 35 %, 0.5 s fade in/out. Rebuild with `build_45s.py`.
+
+| Time | Theme | Source clip (folder / file, in-point) |
+|---|---|---|
+| 0.0–4.5 | Location: venue hall | Decor / IMG_6454, 0 s |
+| 4.5–8.5 | Location: stage and aisle | Decor / IMG_6713, 0 s |
+| 8.5–12.1 | Location: Sangeet lawn at night | Sangeet / IMG_6526, 0 s |
+| 12.1–16.4 | Set-up: Sangeet sofa | Decor (=Sangeet) / IMG_6514, 0 s |
+| 16.4–18.7 | Set-up: Sangeet sofa, second angle (portrait clip cropped to 16:9) | Sangeet / IMG_6513, 0 s |
+| 18.7–21.5 | Equipment: lit bar/beverage counter | Decor / IMG_6669, 0 s |
+| 21.5–26.0 | Products: Sundarlysh water/tea station | Engage / IMG_6447, 0 s |
+| 26.0–30.0 | Products: brass chafing dishes, staff | Engage / IMG_6447, 11 s |
+| 30.0–34.5 | Products: Sundarlysh "Main Course" / Roti counter | Decor / IMG_6670, 17.5 s |
+| 34.5–38.0 | Products: dessert counter | Decor / IMG_6670, 31 s |
+| 38.0–41.5 | Events: Sangeet dance floor | Sangeet / IMG_6571, 0 s |
+| 41.5–45.0 | Events: Reception guests | Reception / IMG_6687, 0 s |
+
+Sundarlysh logo cards are confirmed at the **Engagement** and **Reception** counters. The venue, decor, sofa set-up and bar counter are shown as part of the events. The footage doesn't show who supplied them, so don't caption them as Sundarlysh's own premises or property unless that's true.
+
 ## 4. Shot-by-shot recording plan for the missing footage
 
 Equipment: one smartphone, 4K or 1080p at 30 fps, **landscape**, stabilisation ON (or a gimbal). Shoot in daylight. Walk slowly and hold each final frame still for 2 seconds. Record **one continuous take per shot**, plus a spare. Don't use filters or beauty modes.
