@@ -28,4 +28,10 @@ Kaise kharidein:
 #TheServiceCode #FoodAndBeverage #FnBService #HotelManagement #Waiter #HospitalityTraining #RestaurantService #HotelJobs #IHM #Ebook
 ```
 
+## Voice processing
+1. AI noise and echo removal with DeepFilterNet3 (`source/denoise.py`)
+2. Corrective matching EQ (`source/voice_eq.py`): the lapel mic recorded a muffled voice, so this adds up to +15 dB above 1 kHz to restore clarity
+3. De-esser, gentle compression, a noise gate for the pauses, and loudness normalisation
+4. Background music sits about 16–19 dB below the voice
+
 `source/` holds the Python scripts that generated the video (`timeline.py` sets all timings and caption text).

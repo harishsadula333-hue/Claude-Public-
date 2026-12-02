@@ -181,7 +181,7 @@ voice[s:s + vl] = v
 tt = np.arange(N) / SR
 duck = np.full(N, 0.85)  # music gain outside speech
 speech = (tt >= INTRO - 0.15) & (tt <= INTRO + VOICE_END + 0.2)
-duck[speech] = 0.17
+duck[speech] = 0.11
 k = int(0.25 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
 
 mix = music * duck[:, None] + voice * 1.0
